@@ -62,7 +62,7 @@ CDROM should use the ISO file and point to the pfSense ISO.
 * First and foremost, we are going to go through similar steps like when our pfSense VM was booted up-- creating a new VM, choosing the xubuntu ISO, and naming it accordingly. 
 * For instance, I did super(whatever-the-number-is)-pfSense for pfSense, for management it could be super(whatever-the-number-is)-mgmt1.
 * The requirements for this box are a bit beefier than the firewall, with recommendations of:
-``
+```
 Set the CPU count to 2 (Default is 1) 
 30 GiB with Thin Disk Provision (Default is Thick Provision) 
 5 GiB of RAM
@@ -70,7 +70,7 @@ Set it to VMNetwork when installing
 Of the choices, select Minimal Installation
 When making accounts, which I only did for champuser the first time around...
 Make them generic accounts, nothing fancy.
-`` 
+```
 * Afterward, power the boxes off, remove CD-ROM from the system, and then snapshot as Base. This will serve as a base in case things go awry. 
 * As far as configuration goes, however, you will want to put the system on 350-Internal post-installation.
 * Set the address to 10.0.17.100 with /24 subnet, gateway of 10.0.17.2, and a DNS of 1.1.1.1. After that, you should be able to finish up the pfSense configuration using a web browser.
