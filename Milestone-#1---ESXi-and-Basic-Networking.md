@@ -7,6 +7,14 @@
 * From there, go to ``Remote Control`` ==> ``Console Redirection`` ==> ``Launch Console`` 
 * When in the console, you will click ``Virtual Media`` ==> ``Virtual Storage`` and use Device1. You won't be able to do anything until you access \\rackstation2.cyber.local\CYBER-SHARE\ISOS\S22, from which you should make sure you pull down the .iso for VMware-VMvisor-Installer-7.0.0 to the desktop.
 * Once you have pulled the file to the desktop, you should go back to Device1 and change the ``Logical Drive Type`` to ``ISO File``, while directing it to the image file/path you pulled to the Desktop-- once you've selected it, click ``Plug in`` to begin. 
-* You will want to restart the box and use the Virtual Keyboard (clicking Virtual Media again and choosing the alternate option) to hit F11 to get to the boot menu, so that you can pick the **UEFI Virtual CDROM** to boot to the installer.
+* You will want to restart the box and use the Virtual Keyboard (clicking Virtual Media again and choosing the alternate option) to hit F11 to get to the boot menu so that you can pick the **UEFI Virtual CDROM** to boot to the installer.
 
-### 
+### VMWare Installer 
+* After selecting the boot for the installer, you should go through a semi-long process. No VMFS or claimed partitions should be used here. You should have 2 drives (Samsung SSD and Micron_1300), you are going to want to choose the smaller of the two (assuming there is a large difference between them... in my case Micron had a capacity of 476.94 GiB and was therefore the smaller of the two).
+* After you choose the Micron_1300, pick the defaults but make sure you choose a strong root password when prompted-- you will hit F11 to install, and then go back to Virtual Media to go back to Virtual Storage and click ``Plug Out`` 
+* Reboot the box and see the foster DHCP IP address, you will likely change this in accordance with the Network Assignments spreadsheet later on.
+
+### Management Network Configuration
+* Firstly, look at the Hypervisor/Network Assignments spreadsheet and use your assigned ESXi IP, Foster Gateway and CYBER.LOCAL name server(s). You will access this by using the Virtual keyboard and using F2 on it, and you will use the **static** over the **dynamic** option to set the IPv4 address. 
+* Afterwards, you will select the DNS Configuration Option to use your assigned Hypervisor name (in spreadsheet), which we can denote as superX, where X is any number. If X was 1, it would be super1, if X was 2, it would be super2, and so on. Whatever your number is will become the hostname.
+* Afterwards, you can save the changes and restart the network. You can then travel to super(X).cyber.local to use the ESXi UI-- you will log in under the username **root** and the password you set previously. 
