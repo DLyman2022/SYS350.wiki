@@ -51,7 +51,10 @@ CDROM should use the ISO file and point to the pfSense ISO.
 ```
 * You will go through the pfSense installation process. After installation _but_ before you reboot, power the machine off, change the CD to "Host Device", and snapshot the machine, calling it "Base" in the process. This will act as a golden standard in case things go wrong with your machine(s).
 
-### pfSense firewall configuration
+### pfSense firewall configuration (Part 1)
 * em0 should have a basic Foster DHCP address that was created much earlier. If your interfaces aren't assigned already, make sure WAN is em0 and LAN is em1.
-* For WAN/em0, set a static IP (Using 192.168.3.X, where X can be just about anything) with a /24 Subnet. Set the gateway to 192.168.3.250 when prompted.
-* Going back to 
+* For WAN/em0, set a static IP (Using 192.168.3.X, where X is a number you choose) with a /24 Subnet. Set the gateway to 192.168.3.250 when prompted.
+* For LAN/em1, set the static IP to 10.0.17.2 with a /24 Subnet-- but make sure you select no for DHCP at this point in time. 
+* This is all we are to do to pfSense until we configure the mgmt1 system. This is because we can complete the configuration using the IP address of 10.0.17.2 on the mgmt system once we have networked it, but with no access to the GUI, we cannot move further. 
+
+### Configuring Management 
