@@ -57,4 +57,29 @@ CDROM should use the ISO file and point to the pfSense ISO.
 * For LAN/em1, set the static IP to 10.0.17.2 with a /24 Subnet-- but make sure you select no for DHCP at this point in time. 
 * This is all we are to do to pfSense until we configure the mgmt1 system. This is because we can complete the configuration using the IP address of 10.0.17.2 on the mgmt system once we have networked it, but with no access to the GUI, we cannot move further. 
 
-### Configuring Management 
+### Configuring Management (mgmt1)
+* This goes over the installation process, and the configuration of the box (up to this point).
+* First and foremost, we are going to go through similar steps like when our pfSense VM was booted up-- creating a new VM, choosing the xubuntu ISO, and naming it accordingly. 
+* For instance, I did super(whatever-the-number-is)-pfSense for pfSense, for management it could be super(whatever-the-number-is)-mgmt1.
+* The requirements for this box are a bit beefier than the firewall, with recommendations of:
+``
+Set the CPU count to 2 (Default is 1) 
+30 GiB with Thin Disk Provision (Default is Thick Provision) 
+5 GiB of RAM
+Set it to VMNetwork when installing
+Of the choices, select Minimal Installation
+When making accounts, which I only did for champuser the first time around...
+Make them generic accounts, nothing fancy.
+`` 
+* Afterward, power the boxes off, remove CD-ROM from the system, and then snapshot as Base. This will serve as a base in case things go awry. 
+* As far as configuration goes, however, you will want to put the system on 350-Internal post-installation.
+* Set the address to 10.0.17.100 with /24 subnet, gateway of 10.0.17.2, and a DNS of 1.1.1.1. After that, you should be able to finish up the pfSense configuration using a web browser.
+
+### Finishing up pfSense configuration (part 2)
+* To finish up the configuration of pfSense, using the mgmt1 VM, go to https://10.0.17.2 and login using the base pfSense credentials. 
+* Once in, go through the Setup Wizard and make the following changes:
+1) Hostname will change to pfX (where X is your super number, be it 1, 2, 3, 4, 5, 6, etc), so if X is 7, pf7 would be your hostname.
+2) Domain: (yourname).local
+3) Primary DNS Server: 1.1.1.1
+4) Unchecking the box that restricts RFC1918 Private Networks (should be checked by default) 
+5) Whatever your admin password is, make sure you write it down/copy it down somewhere. Make sure it's secure. 
