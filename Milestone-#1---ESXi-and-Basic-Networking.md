@@ -5,7 +5,7 @@
 ### Dealing with Console Redirection
 * Using that super-ipmi website with your specified number, you will look at the creds provided in the SYS350 Creds email (namely, **cncs-sysadmin** and the associated password) to login to the Supermicro (super-ipmi) server.
 * From there, go to ``Remote Control`` ==> ``Console Redirection`` ==> ``Launch Console`` 
-* When in the console, you will click ``Virtual Media`` ==> ``Virtual Storage`` and use Device1. You won't be able to do anything until you access \\rackstation2.cyber.local\CYBER-SHARE\ISOS\S22, from which you should make sure you pull down the .iso for VMware-VMvisor-Installer-7.0.0 to the desktop.
+* When in the console, you will click ``Virtual Media`` ==> ``Virtual Storage`` and use Device1. You won't be able to do anything until you access **\\rackstation2.cyber.local\CYBER-SHARE\ISOS\S22**, from which you should make sure you pull down the .iso for VMware-VMvisor-Installer-7.0.0 to the desktop.
 * Once you have pulled the file to the desktop, you should go back to Device1 and change the ``Logical Drive Type`` to ``ISO File``, while directing it to the image file/path you pulled to the Desktop-- once you've selected it, click ``Plug in`` to begin. 
 * You will want to restart the box and use the Virtual Keyboard (clicking Virtual Media again and choosing the alternate option) to hit F11 to get to the boot menu so that you can pick the **UEFI Virtual CDROM** to boot to the installer.
 
@@ -18,3 +18,14 @@
 * Firstly, look at the Hypervisor/Network Assignments spreadsheet and use your assigned ESXi IP, Foster Gateway and CYBER.LOCAL name server(s). You will access this by using the Virtual keyboard and using F2 on it, and you will use the **static** over the **dynamic** option to set the IPv4 address. 
 * Afterwards, you will select the DNS Configuration Option to use your assigned Hypervisor name (in spreadsheet), which we can denote as superX, where X is any number. If X was 1, it would be super1, if X was 2, it would be super2, and so on. Whatever your number is will become the hostname.
 * Afterwards, you can save the changes and restart the network. You can then travel to super(X).cyber.local to use the ESXi UI-- you will log in under the username **root** and the password you set previously. 
+
+***
+### Using ESXi User Interface 
+* After you have completed the first portion of milestone 1, we will traverse to the next primary step in our long list. Firstly, you will want to make sure you can log in to https://super(X).cyber.local (super1 if your hypervisor number is 1, 2 if 2, and so on.) Once logged in, you should see a **Navigator** tab-- you can click it to expand it to make traversing it easier. You should see a Host, Virtual Machines, Storage, and Networking tab.
+* After that, select the Storage tab. This should bring you to a new page where you will have ``Datastores``. From here, you can rename datastore1 to include **-super(X)**, while clicking the **New datastore** icon to create datastore2-super(X). 
+* When creating a new datastore, make sure you name it appropriately (as mentioned above), and make sure it is VMFS6 if not already set that way. 
+### Uploading an ISO
+* By going back to the CYBER-SHARE (mentioned previously), which will be under **\\rackstation2.cyber.local\CYBER-SHARE\ISOS\S22**, you will want to add the pfSense-CE-2.5.2 and xubuntu-21.10 ISOs to datastore2. To do this, go to ``Datastore Browser`` and click Upload once you are in datastore2. You can traverse to the CYBER-SHARE, and then add those two .iso files. In the meantime, in the datastore browser, you can also click **Create directory** and name it 'isos' to move the files into once they have been uploaded. Once completed, we can move on to the third portion involving VSwitches, Portgroups, and Internal Networks.
+
+
+***
