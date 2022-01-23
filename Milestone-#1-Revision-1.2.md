@@ -1,0 +1,28 @@
+# Milestone 1 - ESXi and Basic Networking
+###  Summary
+
+### Prerequisites before starting
+* You have the login credentials for super-ipmi (check the email labelled "SYS350 Creds")
+* Since we are likely dealing with viewportal, you are able to access it through basic means such as **https://super-ipmi(your-number).cyber.local** (If your number was 1, it would be super-ipmi1.cyber.local, and so on).
+
+### Configuring ESXi on SuperMicro + Console Redirection
+* This portion focuses on using our super-ipmi link first (https://super-ipmi(your-number-here).cyber.local), where we can start working on **Console Redirection**, before moving into where to grab our file and beginning configuration (bleeds into VMware Installer/Management Network Configuration section(s) as well). 
+* By accessing that link and logging in with the cncs-sysadmin credentials, you will be put into the System tab. From that tab, you will go from ``Remote Control`` to ``Console Redirection``, which should look something like this: 
+![](https://github.com/DLyman2022/SYS350/blob/e2fa3ceb4c31041e9bd2669f0636066bd1b5feb0/ipmi-help1.PNG)
+
+* From there, you will click ``Launch Console``. When you start this up initially, there will not be a device to boot. While in the console, you will go to ``Virtual Media`` ==> ``Virtual Storage``, and will use the default (Device1). You need to access the following path: ``\\rackstation2.cyber.local\CYBER-SHARE\ISOS\S22``, and then pull down the  VMware-VMvisor-Installer-7.0.0 ISO file.
+* Once you've done that, go back to Device1 and change ``Logical Drive Type`` to ``ISO File`` and select that file. Click **Plug in** once you've completed those steps. You will once again go to ``Virtual Media`` but select ``Virtual Keyboard`` instead of storage.
+* Restart the box using the Power Control tab. Once restarted, click F11 using that keyboard to access the boot menu, where you can later select ``UEFI: ATEN Virtual CDROM YSOJ``. 
+* You will be met with the VMware ESXi 7.0.0 Installer, in which the next portion of this milestone can begin.
+
+### VMware Installer/Management Network Configuration
+* After you get that installer, you will do a bit of waiting while things load, but when prompted between two drives (Samsung and Micron), choose the smaller of the two drives (Micron). You will be asked to set some options afterwards-- you will rely on defaults _but_ make sure you use a strong root password. Using F11 (if your keyboard doesn't work, go for Virtual Keyboard)
+### Uploading ISO
+
+### Dealing with VSwitches/Portgroups/Internal Networks
+
+###  Creating PfSense VM/Initial Configuration (Part 1 of 2) 
+
+### Configuring Management (mgmt1)
+
+### Wrapping up PfSense Configuration (Part 2 of 2)
