@@ -18,10 +18,15 @@
 ### VMware Installer/Management Network Configuration
 * After you get that installer, you will do a bit of waiting while things load, but when prompted between two drives (Samsung and Micron), choose the smaller of the two drives (Micron). You will be asked to set some options afterward-- you will rely on defaults _but_ make sure you use a strong root password when prompoted. Using F11 (if your keyboard doesn't work, go for Virtual Keyboard), proceed with ESXi Installation.
 * Once completed, go back to ``Virtual Storage`` and click ``Plug Out``. You will reboot the server (again), and in the console, you should see something like: 
+![](https://github.com/DLyman2022/SYS350/blob/2f41d0e76c777a386a0cae43984beab744a5459b/Screenshots/supermicro2.PNG)
 
-* Using 
-### Uploading ISO
+* Using F2 on the virtual keyboard, enter your previously made root credentials when prompted so you can begin the configuration process. First, go to Configure Management Network ==> IPv4 Configuration. By default, it may be set to Dynamic-- change it to Static IPv4 to set your IP, Subnet, and Default Gateway. 
+   - Realistically, you only have to set the IPv4 Address, but if your Subnet Mask and Default Gateway differ from the Hypervisor/Network Assignments, you may need to change those.
+* Otherwise, you only need to change the hostname to super(X), where X is your hypervisor number (1, 2, 3, 4, 5, et cetera). You will restart the network, and travel to super(X).cyber.local to use the ESXi User interface. 
 
+### Uploading ISO + Adding Datastores 
+* Following that link and putting in the root credentials you set, you should be greeted by the following page: 
+![](https://github.com/DLyman2022/SYS350/blob/2f41d0e76c777a386a0cae43984beab744a5459b/Screenshots/screenshot1.PNG)
 ### Dealing with VSwitches/Portgroups/Internal Networks
 
 ###  Creating PfSense VM/Initial Configuration (Part 1 of 2) 
