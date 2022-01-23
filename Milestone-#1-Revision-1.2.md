@@ -16,7 +16,10 @@
 * You will be met with the VMware ESXi 7.0.0 Installer, in which the next portion of this milestone can begin.
 
 ### VMware Installer/Management Network Configuration
-* After you get that installer, you will do a bit of waiting while things load, but when prompted between two drives (Samsung and Micron), choose the smaller of the two drives (Micron). You will be asked to set some options afterwards-- you will rely on defaults _but_ make sure you use a strong root password. Using F11 (if your keyboard doesn't work, go for Virtual Keyboard)
+* After you get that installer, you will do a bit of waiting while things load, but when prompted between two drives (Samsung and Micron), choose the smaller of the two drives (Micron). You will be asked to set some options afterward-- you will rely on defaults _but_ make sure you use a strong root password when prompoted. Using F11 (if your keyboard doesn't work, go for Virtual Keyboard), proceed with ESXi Installation.
+* Once completed, go back to ``Virtual Storage`` and click ``Plug Out``. You will reboot the server (again), and in the console, you should see something like: 
+
+* Using 
 ### Uploading ISO
 
 ### Dealing with VSwitches/Portgroups/Internal Networks
