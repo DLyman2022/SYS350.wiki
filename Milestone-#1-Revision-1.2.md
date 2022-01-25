@@ -33,12 +33,45 @@
 
 * In ``Datastores``, you will rename datastore1 to ``datastore1-super(X)`` (Depending on what X is for you, it could be 1, 5, 7, et cetera). There will also be a new datastore that you want to name ``datastore2-super(X)``, make sure it is configured to have VMFS6 if it's not already set. If for some reason there are options, choose the Samsung SSD, make sure you use the full disk and not just sections of the disk, and finish creating the datastore.
 
-* Once created, traverse to it, click ``Datastore Browse``, and create an empty directory named **isos**. Using \\rackstation2.cyber.local\CYBER-SHARE\ISOS\S22, we are going to pull two more files down by uploading them to datastore2. The two files we need are the ``pfSense-CE-2.5.2-RELEASE-amd64`` and ``xubuntu-21.10-desktop-amd64`` ISO files. They will be a part of the isos directory. 
+* Once created, traverse to it, click ``Datastore Browse``, and create an empty directory named **isos**. Using \\rackstation2.cyber.local\CYBER-SHARE\ISOS\S22, we are going to pull two more files down by uploading them to datastore2.
+* The two files we need are the ``pfSense-CE-2.5.2-RELEASE-amd64`` and ``xubuntu-21.10-desktop-amd64`` ISO files. They will be a part of the isos directory, which you move the files to if you didn't create the directory first for datastore2.
  
 ### Dealing with VSwitches/Portgroups/Internal Networks
+* This portion is a lot shorter than the others, only relying on us creating a new Virtual Internal Switch, and Port Group. Going back to the Navigator Tab (top-left), you will click ``Networking`` and only focus on the first two tabs: ``Port Groups`` and ``Virtual Switches``.
+* First and foremost, we will deal with ``Virtual Switches``. Click that tab, and you will be presented with an option to add a new standard virtual switch. All that needs to be done is make sure you name it 350-Internal and stick with most default options. 
+* After that, you can add the port group by doing the ``Port Group`` tab, naming it 350-Internal, while setting the Virtual Switch option to the 350-Internal Switch you created previously. 
 
-###  Creating PfSense VM/Initial Configuration (Part 1 of 2) 
+###  Creating pfSense VM/Initial Configuration (Part 1 of 2) 
+* Once again, we will need to use the Navigator Tab, and select the ``Virtual Machines`` tab, and click ``Create/Register VM``. Since we are working with the pfSense iso for this one, we will create this VM with the following settings: 
+  * When selecting compatibility, choose ESXi 6.5, click "Other" for the Guest OS family
+  * When selecting the version, choose FreeBSD (64-bit)
+  * When selecting storage, put this on datastore2
+  * Put at least 2 GiB (Gigabytes) of RAM (2000 MB)
+  * Under Hard disk 1, maximize the options and select Thin Provision over Thick Provision  
+  * Add a second network adapter, putting the first on VM Network and the second on 350-Internal.
+  * CDROM should use the ISO file and point to the pfSense ISO.
+  * If done correctly, it should look like this: 
+![](https://github.com/DLyman2022/SYS350/blob/2491c69da5ac4e606bc1267703a2f5991a875c22/Screenshots/pf.PNG)
 
+* Afterwards, the pfSense installation process will begin. After it has been completed, _but_ before you reboot, change the CD Drive to ``Host Device`` rather than the ISO you used to create it. You will be required to take a snapshot and call it ``Base``, in case anything bad happens. 
+
+*** 
+
+* Once this has been completed, the firewall needs to be configured-- to the extent that we can without going to the GUI. As far as things go, the firewall should be like this: 
+  * em0 should have a basic Foster DHCP address that was created much earlier. If your interfaces aren't assigned already, make sure WAN is em0 and LAN is em1.
+  * For WAN/em0, set a static IP (Using 192.168.3.X, where X is a number you choose) with a /24 Subnet. Set the gateway to 192.168.3.250 when prompted.
+  * For LAN/em1, set the static IP to 10.0.17.2 with a /24 Subnet-- but make sure you select no for DHCP at this point in time. The rest of the configuration will begin after we start configuring management (mgmt1).
+ 
 ### Configuring Management (mgmt1)
+ * Roughly the same setup as the pfSense VM-- we will access it the same way through the Navigator Tab. The requirements for this box are as follows: 
+   * Set the CPU count to 2 (Default is 1) 
+   * 30 GiB with Thin Disk Provision (Default is Thick Provision) 
+   * 5 GiB of RAM
+   * Set it to VMNetwork when installing
+   * Of the choices, select Minimal Installation
+   * When making accounts, which I only did for champuser the first time around... make them generic accounts, nothing fancy. 
+   * It should look like this (in ESXi): 
 
-### Wrapping up PfSense Configuration (Part 2 of 2)
+
+
+### Wrapping up pfSense Configuration (Part 2 of 2)
