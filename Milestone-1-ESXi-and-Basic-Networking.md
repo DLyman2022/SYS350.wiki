@@ -1,5 +1,6 @@
 # Milestone 1 - ESXi and Basic Networking
 ###  Summary
+For this milestone, we start by installing ESXi on a SuperMicro Server. After we get that portion out of the way, we go over four (or so) individual 'portions' that detail what needs to be done in order for the milestone to be complete. The four portions (in no particular order) involve configuring ESXi, the datastores, and internal virtual networks and switches. From there, we will create a VM for our pfSense firewall, and a VM for our xUbuntu Desktop. Both VMs will get base snapshots for the future, which will also act as 'backups' were our VMs to fail for whatever reason.
 
 ### Prerequisites before starting
 * You have the login credentials for super-ipmi (check the email labelled "SYS350 Creds")
@@ -71,7 +72,25 @@
    * Of the choices, select Minimal Installation
    * When making accounts, which I only did for champuser the first time around... make them generic accounts, nothing fancy. 
    * It should look like this (in ESXi): 
+![](https://github.com/DLyman2022/SYS350/blob/409117d12f7ecd7ebc401d315ffc703dd0eb68f3/Screenshots/xub.PNG)
 
-
+* Afterwards, we will end it as we did with pfSense-- power the boxes off, but this time remove the CDROM, and then snapshot as ``Base``. Personally, I put the system on 350-Internal after installation, but I also set the following: 
+1) Address will be set as 10.0.17.100 with a /24 Subnet
+2) Default Gateway of 10.0.17.2
+3) DNS set as 1.1.1.1 at this point
+* Of course, once you have access to the internet (or at the very least, https://10.0.17.2), we have done everything we can do here. By accessing https://10.0.17.2, we can begin the final step (for this Milestone).
 
 ### Wrapping up pfSense Configuration (Part 2 of 2)
+* Assuming you have access to 10.0.17.2 (as talked about above), you will log in using base pfSense credentials (provided by Default Passwords). 
+* Once in, go through the Setup Wizard and make the following changes as you go through: 
+  1) Hostname will change to pf(X) (Where X is the Super number, be it 1, 2, 3, 4, 5, et cetera). If X was 7, pf7 would become the hostname.
+  2) Domain: (yourname.local)
+  3) Primary DNS Server: 1.1.1.1
+  4) Uncheck the box that restricts RFC1918 Private Networks (Typically checked by default) 
+  5) Make sure the admin password you set/create is copied down somewhere _and_ secure (don't do password123).
+* Afterwards, the only thing left to do is make sure _at the very least_ your IP has changed from DHCP (on your mgmt1 VM), and that you can ping google.com. 
+
+### Reflection on Milestone 1
+* If anything, the longest amount of time spent was getting the VMware installation towards the beginning. That is simply due to the fact that there were credential issues and just entering in the wrong information unintentionally. Otherwise, things didn't get off course too much, and it felt as if the only thing I would consider a 'major breakthrough' is creating what seems to be a temporary fix to a problem that I experienced at the end. 
+* While it was rather simple once getting the first step out of the way, towards the very end I tried pinging **google.com** and initially that worked. After making some changes (namely the hostname from its default to mgmt1), pinging google.com failed to work. I ended up creating a fix by running the Setup Wizard at least twice-- that seemed to get things back on track, but I have no certainty that it is a permanent fix. 
+* Otherwise, the ship sailed _mostly_ smooth from start to finish (took about 4 hours to get all the deliverables done). 
