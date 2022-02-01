@@ -98,3 +98,6 @@ By going into Vsphere and clicking on "Licenses" (Should be under Administration
   - Click identity provider and add identity source as AD, making sure it is added to the directory that way. Make sure you set it as the default identity source (or trying to log in via (yourname)-adm will not happen)
 * Go back to Users + Groups, going to groups ==> Administrators ==> Add user from damion.local ==> Add Domain admins to it 
 * If successful, you would see something along the lines of (as an example) ``jimbo-adm@jimbo.local`` where administrator@(et cetera) was before.  
+
+### Reflection 
+There were a couple of issues, some of which got remedied ASAP-- alas some others that weren't quite as nice. The first one was setting the NTP pool for syncing the time-- it took about 20-30 minutes to get it to work because the ways it was supposed to work didn't work, namely a regedit strategy that didn't end up working (but the command I used did!). The second issue is that I forgot to set the identity source to default, which slowed down the end of the assignment _however_ that problem was easy to fix once I backtracked. Otherwise, I think things went quite well, and everything turned out quite alright despite some bumps in the middle and towards the end. 
