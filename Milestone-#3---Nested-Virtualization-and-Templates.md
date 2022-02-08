@@ -117,7 +117,17 @@ We will then turn this into a template and create clone:
 5) Edit NIC1 to prompt the user for an IPv4 address when specified to do so-- don't touch IPv6 though.
 6) Make sure you set primary DNS to 10.0.17.4, and a search path to add is damion.local. 
 
-This, of course, leads us up to 
+This, of course, leads us up to following (we have done this before for ubuntu, so it is a copy-and-paste)
+1) Select New Virtual Machine ==> Deploy from template ==> Sys350 for Data Center ==> Select CentOS7
+2) Select it, name it centos7-clone1 (or similar), select sys350 again (for the location), super7.damion.local (or super(X)) for compute resource
+3) Datastore2 for storage + Thin provisioning
+4) Customize operation system ==> Select CentOS7 (64-bit/x64) as the custom Guest OS, and then you can set the computer name to centos7-clone1 as well.
+5) Shouldn't need to do that much extra, but make sure you set an IP (10.0.17.X-- I set mine to 10.0.17.67)-- the default gateway + DNS should be set previously. 
+6) Check summary.
+
+With that, you should find the VM with that IP (whether you use the same one or a different one) once the template has been deployed as a VM. 
+
+### Reflection
 
 
 
