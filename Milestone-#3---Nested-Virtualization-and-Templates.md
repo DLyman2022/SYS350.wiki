@@ -127,10 +127,5 @@ This, of course, leads us up to following (we have done this before for ubuntu, 
 
 With that, you should find the VM with that IP (whether you use the same one or a different one) once the template has been deployed as a VM. 
 
-### Reflection
-
-
-
-
-
 ### Milestone 3 Reflection 
+As far as this lab goes, it was relatively straightforward and I figured that it was pretty mild as far as difficulty goes. Nothing went that much off course, but I had to burn a lot of time due to misconfiguration of VMs-- the main culprit being that I forgot to set a password and therefore could not connect to the necessary VMs. Each time this happened, I had to delete the VMs from the disk and then create them once more. Also, installing did burn a bit of time (albeit not much), but my DHCP server is the only thing that gave me trouble (on the CentOS7 box pre-snapshot) and burned the majority of my time. Things, of course, went exceedingly well once the obstacles had been 'hurdled'-- and I would say that the rest is history. 
