@@ -2,3 +2,4 @@ Welcome to the SYS350 wiki! This landing page will direct you to any information
 
 1) [[Milestone #1 - ESXi and Basic Networking]]
 2) [[Milestone #2 - AD, vCenter, and SSO Integration]]
+3) [[Milestone 3 - Nested Virtualization and Templates]]
