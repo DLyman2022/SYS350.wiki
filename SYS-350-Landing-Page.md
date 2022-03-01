@@ -6,3 +6,4 @@ Welcome to the SYS350 wiki! This landing page will direct you to any information
 4) [[Milestone #4.1 - Automation with pyvmomi]] 
 5)
 6) [[Milestone #6.1 - Storage and Roles]]
+7) [[Milestone #7.1 - OpenStack Deploy]]
