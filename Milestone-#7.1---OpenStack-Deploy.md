@@ -10,7 +10,7 @@ For this lab, think of the majority of what is being done is the physical aspect
 8) On the named machine, deploy OpenStack like it says here: [OpenStack](https://ubuntu.com/openstack/install)
 9) Connect to it through the browser once you have ran through each individual step that it mentions
 
-It was a bit tedious getting everything to run completely smooth, but it more or less was a test on patience overall. 
+It was a bit tedious getting everything to run completely smooth, but it more or less was a test on patience overall.  
 
 
 ## How to deploy OpenStack
