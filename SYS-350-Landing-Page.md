@@ -4,3 +4,5 @@ Welcome to the SYS350 wiki! This landing page will direct you to any information
 2) [[Milestone #2 - AD, vCenter, and SSO Integration]]
 3) [[Milestone #3 - Nested Virtualization and Templates]]
 4) [[Milestone #4.1 - Automation with pyvmomi]] 
+5)
+6) [[Milestone #6.1 - Storage and Roles]]
