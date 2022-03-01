@@ -10,7 +10,10 @@ For this lab, think of the majority of what is being done is the physical aspect
 8) On the named machine, deploy OpenStack like it says here: [OpenStack](https://ubuntu.com/openstack/install)
 9) Connect to it through the browser once you have ran through each individual step that it mentions
 
-It was a bit tedious getting everything to run completely smooth, but it more or less was a test on patience overall.  
+It was a bit tedious getting everything to run completely smooth, but it more or less was a test on patience overall. To begin the bulk of this reflection, using those objectives as guidance of where issues came up, it feels right to mention that our lab was a bit ad-hoc and as a result, it was a learning experience for all of us. Especially since some used Super Micro, while the rest used actual computers (blank, needing a USB with an OS on them to run)-- the processes can be wildly different. 
+
+Anyhow, the physical aspect actually took the bulk of the time (as I haven't had as many experiences with physically cabling machines in a long while) and gave me a bit of trouble. For example, not connecting the network cable correctly lead to a bit of trouble (no network, couldn't add Chrome Remote Desktop), not removing the HDMI cable when it was still attached to a part of the computer (no monitor, no way to actually install xUbuntu if I can't access the Boot Menu, and just getting a power source (no power, no way to start the lab without taking the Super Micro approach). Afterwards, going down the list of objectives: 1 through 3 took a bit of time because it needed to get booted up in two senses-- the initial setup is like any other installation process for xUbuntu, and we need to actually boot up the system before the installation can even begin. The next, 4 through 6 was slightly less tedious as I have used Chrome Remote Desktop but I had never gotten it to work officially-- however I figured out that what I needed to do is log out that box so that I could remote into it. Everything else was very straightforward and didn't give me any trouble whatsoever. 
+  
 
 
 ## How to deploy OpenStack
