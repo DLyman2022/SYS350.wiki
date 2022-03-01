@@ -62,11 +62,28 @@ Moving any VM (such as one of the *-clone1 boxes) into the alice folder is simpl
 
 ![image](https://user-images.githubusercontent.com/54783242/156083446-17637528-e476-4bf9-8b7e-7e946e5d322a.png)
 
-In our case here, we will change the permissions of our shared-vms folder, where the "power users" get the power user access, and the "restricted users" 
+In our case here, we will change the permissions of our shared-vms folder, where the "power users" get the power user access, and the "restricted users"get console user access. alice gets more actions than both bob and charlie given the two different groups. Permissions will look more like: 
+
+![image](https://user-images.githubusercontent.com/54783242/156085270-d67174a5-a52f-4b32-adc4-1f5e96934c26.png)
+
 ***
 
-
 ## Edit a VCenter Role 
+The final portion here involves editing VCenter roles. As admin (yourname-adm) on vCenter, you will need to follow these steps:
+1) Navigate to administration, looking at the top left with the three lines-- administration will be in that pane.
+2) Navigate to access control ==> Roles
+3) Find + Select Virtual Machine console user (clone it and then name it Virtual MAchine Console User No Power" or something somewhat similar. 
+4) Once created, select the cloned role and edit it so that everything looks similar to the screenshot below: 
+
+![image](https://user-images.githubusercontent.com/54783242/156086152-1751c250-0c16-4b07-9f0b-927fa4c43379.png)
+
+Once that has been saved, return back to VMs and Templates, go to the shared-vms folder, and check the permissions tab. Selecting DAMION\sys350-restricted-user, you will edit the role and change it specifically to the one we created (no power), and click propagate to children, and select 'ok'. After this, we will log out of the admin account, and move on to the restricted user named "charlie". We will log in as charlie, and we should only be able to see the following (without the option to power on or off the VMs) as shown below: 
+
+![image](https://user-images.githubusercontent.com/54783242/156086416-ef36c4c6-9a16-4de6-9a43-9df0e86a2d02.png)
+
+
+
+
 
 ***
 
