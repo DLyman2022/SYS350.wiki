@@ -1,6 +1,6 @@
 # Milestone 8
-## Summary
-This week was instruction heavy-- we just went over these [tutorials](https://ubuntu.com/openstack/tutorials). More specifically, as you will see, Tutorials 2-9 and Tutorial 12. The only thing that ended up giving me issues is my machine being down at the start of class-- it slowed down my ability to get the lab in during class (or at least, getting the work done in class) 
+## Summary + Reflection
+This week was instruction heavy-- we just went over these [tutorials](https://ubuntu.com/openstack/tutorials). More specifically, as you will see, Tutorials 2-9 and Tutorial 12. The only thing that ended up giving me issues is my machine being down at the start of class-- it slowed down my ability to get the lab in during class (or at least, getting the work done in class). Otherwise, there isn't much to reflect about on the assignment-- everything was rather straightforward and worked at least 99% of the time!
 
 ```
 sudo systemctl restart snap.microstack.horizon.uwsgi
@@ -265,10 +265,217 @@ Lastly, we can finish setting up our admin user by running these commands:
 openstack --insecure role add --project myproject --project-domain mydomain --user admin --user-domain mydomain member
 openstack --insecure role add --project myproject --project-domain mydomain --user admin --user-domain mydomain admin
 ```
-## Tutorial 7: Multi-tenancy
-## Tutorial 8: Network
-## Tutorial 9: Instances
-## Tutorial 12 Teardown 
 
-### Reflection 
-###
+Using your admin account through mydomain, you will follow the same means for getting the OpenStack RC File:
+![image](https://user-images.githubusercontent.com/54783242/158281664-45a202fa-83de-46ca-b739-7f6006d76011.png)
+
+Running the following commands afterwards is must:
+```
+mv ~/Downloads/myproject-openrc.sh ~/Downloads/admin-openrc.sh
+source ~/Downloads/admin-openrc.sh
+openstack --insecure server list
+```
+
+Make sure that you use the mydomain admin password rather than the one we used in the beginning.
+## Tutorial 7: Multi-tenancy
+NOTE: It is on by default.
+
+### Switching to a User Account
+Using the user account (myuser), download a new RC file (like we did above for admin but for myuser instead). 
+
+![image](https://user-images.githubusercontent.com/54783242/158282091-c7a8f7d1-906e-4f3a-995b-ad966201d3d2.png)
+
+
+We will then run the following command after that: 
+```
+source ~/Downloads/myproject-openrc.sh
+```
+
+![image](https://user-images.githubusercontent.com/54783242/158282208-b48741aa-27b0-48cb-8cb1-25d667f5a519.png)
+
+
+This allows us to interact with OpenStack in the CLI as a normal user.
+
+### Manage Tenant Resources
+We will create a keypair using the Openstack client: 
+```
+openstack --insecure keypair create --private-key ~/Downloads/mykeypair.pem --type ssh mykeypair
+```
+(Partial image for security reasons)
+
+![image](https://user-images.githubusercontent.com/54783242/158282317-ff2527d1-a8fc-4cca-b30e-7782d8f9f86b.png)
+
+Listing the key pairs is done this way: 
+```
+openstack --insecure keypair list 
+```
+
+The output should look like: 
+
+![image](https://user-images.githubusercontent.com/54783242/158282406-ab25215a-9e34-4e33-b874-d7dfeda5fb43.png)
+
+## Tutorial 8: Network
+### Display Network Topology 
+(The following is taken from Step 3 of Tutorial 8):
+Display Network Topology
+
+Networks - overlay networks created on top of the physical network based on the underlying SDN platform.
+
+Subnets - IP addressing services inside of virtual networks, including the gateway, static routes, DHCP and DNS.
+
+Routers - connect subnets, enabling inter-tenant communication and access to networks external to OpenStack, including Internet.
+
+Floating IPs - enable access to instances from networks external to OpenStack through the NAT mechanism.
+
+Security Groups - are an implementation of network access control lists (ACLs), which can be used to limit access from/to instances.
+
+### Managing Networks + Subnets 
+Creating a network requires the following command:
+```
+openstack --insecure network create mynetwork
+```
+![image](https://user-images.githubusercontent.com/54783242/158282679-df635b56-7b35-42dc-aeb3-c1f3e1bcd87c.png)
+
+Creating a subnet requires this command: 
+```
+openstack --insecure subnet create --network mynetwork --subnet-range 192.168.0.0/24 --allocation-pool start=192.168.0.101,end=192.168.0.200 --dns-nameserver 8.8.8.8 mysubnet
+```
+
+![image](https://user-images.githubusercontent.com/54783242/158282806-ca826bf2-ec65-4ff7-bd57-c88e4317553d.png)
+
+To list the subnet(s): 
+
+![image](https://user-images.githubusercontent.com/54783242/158282891-5b9a59d4-70d2-40ab-8a1f-4bca1230eb20.png)
+
+
+### Managing the router(s)
+To create a virtual Router, run the following OpenStack command: 
+```
+openstack --insecure router create myrouter
+```
+
+![image](https://user-images.githubusercontent.com/54783242/158282919-3be38c83-4421-47c8-9e00-d0d66b95e950.png)
+
+To see the router(s) (listing them):
+
+![image](https://user-images.githubusercontent.com/54783242/158282941-a96a4ae1-2f5e-4f67-a880-53b7eb0c1cd4.png)
+
+When setting the external network as the gateway for new router, run the following: 
+```
+openstack --insecure router set --external-gateway external myrouter
+```
+
+When attaching the router to a subnet, we will want to run the following command:
+```
+openstack --insecure router add subnet myrouter mysubnet
+```
+
+### Managing Floating IPs
+To allocate a floating IP, use the following command: 
+```
+openstack --insecure floating ip create external
+```
+![image](https://user-images.githubusercontent.com/54783242/158283131-7a0f2fb0-03be-4b37-beb7-5a19c6b5aad0.png)
+
+Listing them requires: 
+
+![image](https://user-images.githubusercontent.com/54783242/158283153-1ada9999-00b4-43ec-a0e5-41ee3dcd6a2c.png)
+
+### Managing Security Groups
+To create a security group: 
+```
+openstack --insecure security group create mysecuritygroup
+```
+![image](https://user-images.githubusercontent.com/54783242/158283220-cfa54170-803b-41a0-a7a7-626b9ddb3a5c.png)
+
+Listing that same group requires: 
+
+![image](https://user-images.githubusercontent.com/54783242/158283242-1ea42079-fff2-49c8-bdf5-ecfec61c45d9.png)
+
+
+Adding a rule to the security group requires the following: 
+```
+openstack --insecure security group rule create --remote-ip 0.0.0.0/0 --dst-port 22:22 --protocol tcp --ingress mysecuritygroup
+```
+![image](https://user-images.githubusercontent.com/54783242/158283302-a8bf9e76-576d-4ec9-aa2d-e831b4e67f78.png)
+
+Listing them requires a similar command: 
+```
+openstack --insecure security group rule list mysecuritygroup
+```
+
+![image](https://user-images.githubusercontent.com/54783242/158283365-00cc41df-c000-4b07-adf9-64f9a74fce76.png)
+
+## Tutorial 9: Instances
+Dealing with instances can be a bit tedious: 
+### Launching Instances
+This requires us to run the following command (I was actually having an issue with this one, but I will mention how to do this through the gui... this is just for when running it in the CLI...):
+```
+openstack --insecure server create --flavor myflavor --image 20.04 --network mynetwork --key-name mykeypair --min 2 --max 2 myinstance
+```
+From the GUI, however: 
+1) Project ==> Compute ==> Instances
+2) Launch Instances
+3) Instance name (myinstance) + Count: Type 2 (or just 2) 
+4) (Make sure this is Source)
+5) Create new volume ==> No + click Up Arrow beside the 20.04 LTS.
+6) Do the same process for myflavor!
+7) Note that this will take a bit, but in the end it should look similar to this (give or take that it may be still spawning): 
+
+![image](https://user-images.githubusercontent.com/54783242/158283901-d1ebec92-2e60-46c7-98f3-462942dbcfc2.png)
+
+### Associating a floating IP
+```
+IP=$(openstack --insecure floating ip list | tail -n 2 | head -n 1 | awk '{print $4}')
+openstack --insecure server add floating ip myinstance-1 $IP
+```
+
+![image](https://user-images.githubusercontent.com/54783242/158283990-846c42e5-605b-44fa-a277-ea71b95c826d.png)
+
+
+### Attaching a Security Group: 
+Set permissions to this file to be the following: 
+```
+chmod 0400 ~/Downloads/mykeypair.pem
+```
+
+Attempt to SSH using: 
+```
+IP=$(openstack --insecure floating ip list | tail -n 2 | head -n 1 | awk '{print $4}')
+ssh -i ~/Downloads/mykeypair.pem -o StrictHostKeyChecking=no ubuntu@$IP
+```
+
+Initially, this will time out-- so we need to do one more thing:
+1) Attach security group:
+```
+openstack --insecure server add security group myinstance-1 mysecuritygroup
+```
+
+The result of SSHing this time should look more like this: 
+
+![image](https://user-images.githubusercontent.com/54783242/158284319-9eb7e360-fcbf-4e22-8998-760b323494f1.png)
+
+![image](https://user-images.githubusercontent.com/54783242/158284333-e059d86b-5d23-43e5-a1d2-1ec68c6d9349.png)
+
+To delete an instance, run:
+```
+openstack --insecure server delete myinstance-2
+```
+![image](https://user-images.githubusercontent.com/54783242/158284433-63027786-7f9f-4543-a783-aeaf52a381a6.png)
+
+If you want to make sure it was deleted, go to the GUI and check instances:
+
+![image](https://user-images.githubusercontent.com/54783242/158284468-2e6c28f3-2312-45b7-94b4-4db6167b9aee.png)
+
+## Tutorial 12 Teardown 
+NOTE: As the one listed in the tutorial will likely not work, run the following instead: 
+```
+sudo snap stop microstack
+sudo snap remove --purge microstack
+sudo snap remove --purge openstackclients
+rm -rf ~/snap/microstack/
+rm -rf ~/snap/openstackclients/
+sudo reboot
+```
+
+![image](https://user-images.githubusercontent.com/54783242/158284557-55f6579d-af6c-4d5f-954f-81671d5f5f10.png)
