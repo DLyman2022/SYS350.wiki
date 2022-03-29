@@ -167,4 +167,8 @@ Note the following when sshing into the box:
 
 ![image](https://user-images.githubusercontent.com/54783242/160649063-cf14c2b5-1631-45d7-bac6-2d6d35c413cc.png)
 
-This can remedied one of two ways (personally): (A) chmod the .pem to 600 rather than 644-- this is if 
+This can remedied one of two ways (personally): (A) chmod the .pem to 600 rather than 644-- this is if it complains that it is too open. Or (B), this can be done if you get the error above, run `ssh-keygen -f "/home/lyman/.ssh/known_hosts" -R "10.20.20.131"` (or whatever the IP is)
+
+Afterward, loading into the debian box should look similar to this: 
+
+![image](https://user-images.githubusercontent.com/54783242/160650325-c6d00f28-209f-4658-b8d1-6a63f242754e.png)
