@@ -2,7 +2,7 @@
 ### Summary + Reflection
 
 ### Prerequisite 1 
-Some quick prerequisites require (1) Wiping and (re)installing Microstack, and enabling IP Forwarding on our Microstack boxes. To learn/figure out how to wipe the box, please refer to the following [here ](https://github.com/DLyman2022/SYS350/wiki/Milestone-%238.1---OpenStack-Tutorials), where learning to install (or reinstall) can be found [here](https://github.com/DLyman2022/SYS350/wiki/Milestone-%237.1---OpenStack-Deploy). Enabling IP Forwarding, however, will be shown below!
+Some quick prerequisites require (1) Wiping and (re)installing Microstack, and enabling (2) IP Forwarding on our Microstack boxes. To learn/figure out how to wipe the box, please refer to the following [here ](https://github.com/DLyman2022/SYS350/wiki/Milestone-%238.1---OpenStack-Tutorials), where learning to install (or reinstall) can be found [here](https://github.com/DLyman2022/SYS350/wiki/Milestone-%237.1---OpenStack-Deploy). Enabling IP Forwarding, however, will be shown below!
 
 ### Enabling IP Forwarding (Prerequisite 2) 
 To enable IP forwarding, use the following command on the instance of Microstack:
