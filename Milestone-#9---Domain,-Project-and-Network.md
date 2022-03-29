@@ -1,5 +1,13 @@
 # Milestone 9
 ### Summary + Reflection
+In this milestone, we were tasked with (if not already done) wiping our Microstack instance, reinstalling it, and then setting up IP forwarding on our instance of Microstack. Then, we were tasked with creating a new domain in openstack, creating an admin user for that domain, whilst adding a new project to that domain in the process. This also included adding member and admin roles to the project, which included the domain admin user, before creating an SSH keypair for future instances. We also had to enable multi-tenancy to specify our domain, while using our project to create new network, router, and security group in the process. Lastly, creating a set of instances was a big goal, namely a cirros instance and a bullseye instance. I didn't really risk using the GUI as I am still not familiar with it, so I focused on remaining with the command line throughout this process. 
+
+As far as this summary/reflection goes, considering the following message above, the only other issues involved:
+1) Private key complained it was too open, therefore I _had_ to change it to be 600 over 644 with chmod.
+2) Floating IP was not setting correctly (individually, that is), so I had to associate it from the GUI when doing so within the command line didn't work
+3) Sometimes it would fail if you got rid of known_hosts (either accidentally or on purpose). This would cause you to have to reinstall/reconfigure the machine.
+
+As for Openstack 'being free'-- while this is by all means technically true, sometimes there are indeed disadvantages. vSphere feels friendly with their GUI over Openstack-- Openstack is nice but vSphere feels a little better as it's more straightforward. I do, however, enjoy the Openstack CLI experience over the GUI. Overall, it's free and therefore you should expect it to have that 'free experience' in which it's nothing too crazy and unexpected _but_ don't have hopes that are too high-- and don't be surprised when certain things do not work as you expect them to. 
 
 ### Prerequisite 1 
 Some quick prerequisites require (1) Wiping and (re)installing Microstack, and enabling (2) IP Forwarding on our Microstack boxes. To learn/figure out how to wipe the box, please refer to the following [here ](https://github.com/DLyman2022/SYS350/wiki/Milestone-%238.1---OpenStack-Tutorials), where learning to install (or reinstall) can be found [here](https://github.com/DLyman2022/SYS350/wiki/Milestone-%237.1---OpenStack-Deploy). Enabling IP Forwarding, however, will be shown below!
