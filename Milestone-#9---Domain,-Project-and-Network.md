@@ -102,5 +102,69 @@ openstack --insecure floating ip create external
 
 From here, we will move to the Security Groups section. 
 ### Security Groups
+For the next part of this, we will need to have set up security groups to allow inbound SSH, ICMP, and also RDP. That can be accomplished using the following commands: 
+
+```
+openstack --insecure security group create sys350securitygroup
+openstack --insecure security group rule create --remote-ip 0.0.0.0/0 --dst-port 22:22 --protocol tcp --ingress sys350securitygroup
+openstack --insecure security group rule create --remote-ip 0.0.0.0/0 --dst-port 3389:3389 --protocol tcp --ingress sys350securitygroup
+openstack --insecure security group rule create --remote-ip 0.0.0.0/0 --protocol icmp --ingress sys350securitygroup
+```
+
+The first command creating that security group, and then the other commands creating inbound rules for SSH, RDP, and ICMP in the process. This section isn't that terribly long, so now that this has concluded, we shall begin to launch an instance in the next section!
 
 ### Launching an instance 
+To begin, we are going to run the following to create a cirros instance:
+
+```
+openstack --insecure server create --flavor m1.small --image cirros --network sys350 --key-name sys350 sys350-cirros1 
+```
+
+![image](https://user-images.githubusercontent.com/54783242/160642633-43054508-4a4d-458d-81d5-9d5a34729a13.png)
+
+
+And then, we can assign a floating IP by issuing the following commands:
+
+```
+IP=$(openstack --insecure floating ip list | tail -n 2 | head -n 1 | awk '{print $4}')
+openstack --insecure server add floating ip sys350-cirros1 $IP
+```
+
+Which we will then follow up by attaching a security group to the instance: `openstack --insecure server add security group sys350-cirros1 sys350securitygroup`.
+
+This should, 'by proxy', allow us to connect to our instance using SSH with the sys350 keypair using the following command: `ssh cirros@10.20.20.131 -i ~/Download/sys350.pem`
+
+Note the following before continuing (just because this happened to me):
+1) Because both boxes were sharing a floating IP at one point, the 'cirros@10.20.20.131' will be different-- that's just the way that I approached it. So another way of approaching this is thinking about it as cirros@10.20.20.xxx (xxx being the IP associated)
+2) You may get a public key error if you use the wrong IP-- please check the instances/floating IP section to get the correct IP from your GUI. 
+
+Without further ado, this is what it should look like: 
+
+![image](https://user-images.githubusercontent.com/54783242/160644814-ebbb1e77-4f1e-4d40-b37f-81e92495104c.png)
+
+We will do the same thing but for a different image, namely a bullseye image. The image should be downloaded from [here](https://cloud.debian.org/images/cloud/bullseye/latest/debian-11-generic-amd64.qcow2) first (preferably on your microstack/openstack box). 
+
+Then follow this up with the following commands to make this be uploaded to your sys350 project:
+
+```
+openstack --insecure image create --disk-format qcow2 --min-disk 8 --min-ram 512 --file ~/Downloads/debian-11-generic-amd64.qcow2 --public bullseye
+```
+
+![image](https://user-images.githubusercontent.com/54783242/160646205-37fb8264-626a-4b0c-bdb7-307f3a1e4370.png)
+
+Running the same set of commands as we did with cirros, we should be able to get it up and operational (hopefully):
+
+```
+openstack --insecure server create --flavor m1.small --image bullseye --network sys350 --key-name sys350 bullseye
+openstack --insecure server add floating ip bullseye $IP
+openstack --insecure server add security group bullseye sys350securitygroup
+```
+
+After this, you should be able to SSH into the box using: `ssh debian@10.20.20.131 -i ~/Downloads/sys350.pem` (.131 can be an IP that it sets for you in the GUI)
+
+Note the following when sshing into the box:
+1) You may run into an error similar to this: 
+
+![image](https://user-images.githubusercontent.com/54783242/160649063-cf14c2b5-1631-45d7-bac6-2d6d35c413cc.png)
+
+This can remedied one of two ways (personally): (A) chmod the .pem to 600 rather than 644-- this is if 
