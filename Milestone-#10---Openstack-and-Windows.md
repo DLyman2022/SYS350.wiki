@@ -1,6 +1,12 @@
 # Milestone 10
 ### Summary + Reflection
-For the summary portion, this lab had us create a sysprepped base image of Windows (Specifically Windows Server 2019), which required us to a KVM-based Virtual Machine Manager. The image was then uploaded to Openstack, before being turned into an instance. Additionally, I was able to run the instance towards the end, which also required a floating IP, attaching it to the security group, 
+For the summary portion, this lab had us create a sysprepped base image of Windows (Specifically Windows Server 2019), which required us to a KVM-based Virtual Machine Manager. The image was then uploaded to Openstack, before being turned into an instance. Additionally, I was able to run the instance towards the end, which also required a floating IP, attaching it to the security group, and then RDP into it (the Windows instance). 
+
+Now, this next part is a two-part reflection:
+
+1) This involves issues that I had-- and personally there weren't many, but using PowerISO was unfortunate, so it did make me do the two CDROMs instead. Otherwise, the only other issue was working with Openstack later on because, unforuntately, trying to create the initial image made my terminal hang-- checking it on the GUI showed that it was either (A) Queued or (B) Saving. I ended up waiting about 10 minutes for this to work correctly. It hindered the progress moving forward, but was not ultimately difficult. 
+
+2) As far as other experiences go, this was tedious but not impossible. Compared to VMWare/vCenter/vSphere, things could have been a lot smoother, especially not being able to do linked clones. Ultimately-- it's not harder, it just (in my experience) takes much longer. 
 
 
 ### KVM VM Manager 
