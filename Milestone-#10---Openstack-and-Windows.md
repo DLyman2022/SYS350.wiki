@@ -1,5 +1,7 @@
 # Milestone 10
 ### Summary + Reflection
+For the summary portion, this lab had us create a sysprepped base image of Windows (Specifically Windows Server 2019), which required us to a KVM-based Virtual Machine Manager. The image was then uploaded to Openstack, before being turned into an instance. Additionally, I was able to run the instance towards the end, which also required a floating IP, attaching it to the security group, 
+
 
 ### KVM VM Manager 
 Installing a KVM-based Virtual Machine Manager requires the following commands:
@@ -26,8 +28,54 @@ When going through, you should add a pool for the directory in which your Window
 2) 4096 MB (~4 GB) of Memory
 3) At the minimum, 25 GBs of allocated raw storage, and make sure to select customize config before you install _and_ before you select finish. 
 4) Additionally, you will have to (A) Go to the SATA disk to change the disk bus to VirtIO, (B) Change the network adapter to VirtIO, and (C) Attach another CDROM so that the drivers can be attached and installed correctly when booting up the system.  
+   * In Custom config/installation, you will do NetKVM ==> 2k19 ==> amd64 | viostor ==> 2k19 ==> amd64 | vioscsi ==> 2k19 ==> amd64
 
 After booting it up (again), and installing it (make sure you look above... it isn't just there for looks! It will help in this process!), you can either run through it with or without running `sconfig`-- you can definitely pull off most of what is asked through Windows Server Manager, but `sconfig` definitely helps, too! The tasks here are to:
-1) Change Timezone to match (EST if it shows, otherwise look for UTC and select it so that the time in the system is the time in your  
+1) Change Timezone to match the time on your main computer, just because it should be the same across all machines, inside and out (not always true, but for my case, it would be!)
+2) If you can't pull this off in Windows Server Manager, also using `sconfig` to set updates to manual only. 
+3) Personally, I was able to pull this step off using the Windows Server (2019) and Powershell: (Run `Enable-NetFirewallRule -name RemoteDesktop-UserMode-In-TCP`). To actually allow remote connections, you should be able to enable it in Windows Server, but also searching for it from the `Start` menu, going to `Settings`, and then searching for remote desktop should also allow you to allow those connections.
+4) Run `Set-ExecutionPolicy Unrestricted` (You can also run `Get-ExecutionPolicy` if you're not sure what it is already set to)
+5) VirtIO Drivers can be found somewhere in the system (look at the two CDROMS)-- look for `virtio-win-gt-x64` and run through the installer (should also be included in the walkthrough) 
+6) In the same location, find and run an installer named `virtio-win-guest-tools`.
+7) Look for cloudbase-init installer (may not already be on the system-- otherwise download [cloudbase-init](https://cloudbase.it/downloads/CloudbaseInitSetup_Stable_x64.msi) from here). When you get to an option to check, make sure there is a checkmark on `Run Cloudbase-Init service as LocalSystem`.
+8) Afterwards, check both options at the end so that 1) the installer creates an image and 2) it runs a Sysprep to shut down the VM when it is finished. 
 
-### Importing Windows Image
+### Importing Windows Image/Creating Windows Server Instance with Openstack 
+Using our SYS350 project, we will use the following commands to upload the Windows 2019 Server image with that particular project in the Openstack Environment.
+
+```
+sudo cp /var/lib/libvirt/images/win2019.img ~/Documents/ #(Note: Might be called win2k19.img) 
+sudo chown <name>:<name> ~/Documents/win201k.img 
+source ~/Downloads/sys350-openrc.sh (or SYS350, depending how it was made) 
+openstack --insecure image create --disk-format raw --min-disk 20 --min-ram 512 --file <path-to-image-you-created> --public win2k19 (or, in my case, server2019)
+```
+(See below for what that looks like):
+
+![image](https://user-images.githubusercontent.com/54783242/161996216-af9924b1-0d18-448e-b619-13d73d7c7de9.png)
+
+
+Creating a floating ip that can be used by Windows 2019 Server: `openstack --insecure floating ip create external`
+
+Now using Openstack commands, you will want to create a server instance, a flavor (basic ones like m1.small/m1.medium/etc don't seem to work with my system for these... not entirely sure why). Also, add it to the security group and then associate/assign the floating IP to the Windows Server:
+```
+openstack --insecure flavor create --ram 4096 --disk 30 --vcpus 2 mediumsys350
+openstack --insecure server create --flavor mediumsys350 --image winsrv2019 --network sys350 --key-name sys350 server19-instance 
+openstack --insecure server add security group server19-instance sys350securitygroup 
+openstack --insecure server add floating ip server19-instance <floating-ip> #(Note: Check the GUI if you're not sure what this is)
+```
+
+Grabbing the password by decrypting the administrator password used with sys350.pem requires the following: 
+```
+nova --insecure get-password "sys350-server19instance" 2>/dev/null | base64 -d | openssl rsautl -decrypt -inkey ./sys350.pem
+```
+
+Using that admin password, you should be able to use it for RDP Login for the Windows Server instance-- and while I'm sure this can be done differently, I used Remmina for RDP by doing the following:
+```
+sudo apt-add-repository ppa:remmina-ppa-team/remmina-next 
+sudo apt update
+sudo apt install remmina-plugin-rdp remmina-plugin-secret
+```
+
+Once completed, use the floating IP assigned to your instance, use the username "Admin" and the password you decrypted, and then you should be all set to go! (It should look similar to this:)
+
+![image](https://user-images.githubusercontent.com/54783242/162005841-e1a04528-0607-453e-a005-f4bacb0f1a95.png)
