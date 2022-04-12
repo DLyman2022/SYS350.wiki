@@ -2,6 +2,7 @@
 ## Summary/Reflection
 
 ### Installing HyperV + Management Tools
+This portion of the lab was somewhat time-consuming 
 
 ### Configure HyperV Network
 
