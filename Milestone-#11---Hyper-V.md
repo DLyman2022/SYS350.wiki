@@ -8,6 +8,11 @@ This portion of the lab was somewhat time-consuming because I haven't done this 
 
 From this point, you will want to make sure that you select Windows Datacenter/Server 2019, deleting any partitions on the smaller drive (essentially having to get rid of all partitions in my case). Eventually, Windows will be installed and you will be able to set up your Administrator account, and you should be able to log in (assuming you don't set up the wrong password). Make sure you (for good measure), rename the system to your super# (if your # is 7, for example, rename to **super7**). 
 
+(For example, a completed one would look like: 
+
+![image](https://user-images.githubusercontent.com/54783242/163000544-d3bab371-8b1d-4d65-bc61-e47549966932.png)
+) 
+
 ### Configure HyperV Network
 One of the first few things we want to make sure we do is enable Remote Desktop on the server (going to `Server Manager` > `Local Server`, there is an option to enable it there). While still on Windows Server/Datacenter 2019, you want to go to `Add Roles & Features` > `Install HyperV + Remote Server Administration Tools + Hyper-V Management Tools`. Essentially, you need to run defaults for the most part. Firstly, once it has finished installation, you can launch Hyper-V Manager. Secondly, you should be able to launch the application and, looking towards the right hand side, you should see `Actions` and `Virtual Switch Manager`-- you'll want to click on that. 
 
@@ -46,5 +51,24 @@ From there, you can create a new virtual machine by opening Hyper-V Manager, mak
 
 When specifying generations in the `Specify Generation` step, select `Generation 1`, and in the Installation Options step, select `Install an operating system from a bootable CD/DVD-ROM.`, select the `pfsense ISO` that you had downloaded earlier (which you may have to unzip using a program like `7zip`). Before booting the VM, make sure you have added a second network interface so that you can allow both the LAN and WAN to be assigned once pfSense is installed (also, once installed, make sure you remove the iso from the CDROM, otherwise you will be in a constant loop)
 
-### Creating/Configuring Windows 11 Host 
+After this, once you have set the interfaces accordingly, which you can find [here](https://github.com/DLyman2022/SYS350/wiki/Milestone-%231---ESXi-and-Basic-Networking), makes sure you set LAN to be something similar to 10.0.5.1/24, and assign your WAN to the same IP you had done for Milestone 1. Unlike those instructions, make sure DHCP is turned on when prompted for LAN (using something like either .20 as your starting address or .100 as your starting address range.).
 
+It should look something similar to this: 
+
+![image](https://user-images.githubusercontent.com/54783242/162999318-c9d8be20-12b0-4e14-a79b-40cee7c3243c.png)
+
+
+### Creating/Configuring Windows 11 Host 
+You can find the ISO for Windows 11 Host [here](https://developer.microsoft.com/en-us/windows/downloads/virtual-machines/), although personally I found what I was looking for using http://192.168.3.110, where a copy of Windows 11 can be found. I unzipped it using 7zip. Similar to pfsense, Hyper-V Manager, right-clicking the Hyper-V host, and then selecting `New` -> `Virtual Machine`, where anything not mentioned specifically can be left as default.
+
+1) Specifying Generation 1 as your Generation during that step
+2) When assigning memory, make sure you do at least 4 GBs of memory. 
+3) When configuring networking, use the Internal switch you created earlier on. 
+4) Once you get to the step regarding `Connect Virtual Hard Disk`, make sure you include use the hard disk with your Windows 11 download. 
+5) Once finished, it should boot normally _but_ you may have to do a little work inside the box to make things work properly. For example, since you enabled DHCP earlier on, the machine should already pick up an address through DHCP.
+
+Afterwards, looking something similar to this...:
+
+![image](https://user-images.githubusercontent.com/54783242/163000940-0ef9bef7-f2b9-4ebe-a27b-7f8cad59e798.png)
+
+And voila! Windows 11 is up and (hopefully) running!
