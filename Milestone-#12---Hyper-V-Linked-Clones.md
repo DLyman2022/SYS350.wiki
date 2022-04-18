@@ -31,10 +31,13 @@ Once created, you will see that it has a small size (in MBs, not GBs)-- you will
 These commands were meant to automate a number of processes regarding Hyper-V and the VMs by utilizing Powershell. (You may want to run these in an Administrator Powershell instance):
 
 **Stopping a VM**
+`Stop-VM -Name <VM Name>`
 
 **Creating New Checkpoint**
+`Get-VM -Name <VM Name> | Checkpoint-VM -SnapshotName <name for snapshot>`
 
 **Starting a VM**
+`Start-VM -Name <VM Name>`
 
 **Changing VM's Network Adapter**
 
