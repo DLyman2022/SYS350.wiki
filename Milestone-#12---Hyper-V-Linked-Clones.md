@@ -1,7 +1,7 @@
 # Milestone 12
 
 ### Summary/Reflection
-
+This milestone required us to make a couple of base images for both Ubuntu and an OS that we could choose (in my case, this was Windows 11). Eventually, linked clones will be created from them using Hyper-V. The GUI was a bit confusing, but when Powershell was not working, running the commands below made it even harder at times. Both could be a bit of a headache to use, but when you get things working better using Powershell, it feels much easier than the GUI. Compared to PyVMomi and Python-related experiences earlier in the semester, I found it to be far easier and ultimately more effective in my case. While everyone can have a differing opinion, that opinion is mine and I do not intend on changing it. 
 
 ### Preparing an Ubuntu Image
 You will need to, for starters, download an Ubuntu Desktop iso and Sysprep in the process. (This can be found locally using the 192.168.3.110 address under the iso subdirectory. When creating the VM from that ISO, make sure you give it the following specifications:
@@ -31,16 +31,25 @@ Once created, you will see that it has a small size (in MBs, not GBs)-- you will
 These commands were meant to automate a number of processes regarding Hyper-V and the VMs by utilizing Powershell. (You may want to run these in an Administrator Powershell instance):
 
 **Stopping a VM**
+
 `Stop-VM -Name <VM Name>`
 
 **Creating New Checkpoint**
+
 `Get-VM -Name <VM Name> | Checkpoint-VM -SnapshotName <name for snapshot>`
 
 **Starting a VM**
+
 `Start-VM -Name <VM Name>`
 
 **Changing VM's Network Adapter**
 
+`Connect-VMNetworkAdapter -VMName <VM Name> -SwitchName <Virtual Switch Name>`
+
 **Creating Child Disk**
 
+`New-VHD -ParentPath <absolute parent path for .vhdx file> -Path <absolute child path .vhdx file>`
+
 **Creating a Linked Clone** 
+
+`New-VM -VHDPath <absolute child Path .vhdx file> -Name <virtual machine name> -MemoryStartupBytes <memory in bytes> -Generation <generation number> -SwitchName <Virtual Switch Name>`
